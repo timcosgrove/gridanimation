@@ -4,27 +4,28 @@
   "description": "Midi Thing",
   "main": "index.js",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
-    "svg-inline-loader": "^0.8.2",
     "svg.js": "^2.7.1",
-    "tinycolor2": "^1.4.1"
+    "tinycolor2": "^1.6.0"
   },
   "devDependencies": {
-    "css-loader": "^4.2.0",
-    "eslint": "^7.6.0",
-    "eslint-config-airbnb-base": "^14.2.0",
-    "eslint-import-resolver-webpack": "^0.12.2",
-    "eslint-loader": "^4.0.2",
-    "eslint-plugin-import": "^2.22.0",
-    "file-loader": "^6.0.0",
-    "html-webpack-plugin": "^4.3.0",
-    "style-loader": "^1.2.1",
-    "webpack": "^4.44.1",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.0"
+    "css-loader": "^7.1.5",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-import-resolver-webpack": "^0.13.11",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-webpack-plugin": "^4.2.0",
+    "html-webpack-plugin": "^5.6.8",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   },
   "scripts": {
-    "build": "webpack",
-    "start": "webpack-dev-server --inline"
+    "build": "webpack --mode production",
+    "start": "webpack serve --mode development"
   }
 }
