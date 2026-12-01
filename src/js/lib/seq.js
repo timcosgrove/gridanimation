@@ -3,8 +3,11 @@ import Shapes from 'js/lib/shapes';
 
 const Seq = {};
 
-Seq.colLine = function colLine(pattern, col = Utils.getRandomInt(1, 13),
-  direction = ['up', 'down'][Utils.getRandomInt(0, 1)]) {
+Seq.colLine = function colLine(
+  pattern,
+  col = Utils.getRandomInt(1, 13),
+  direction = ['up', 'down'][Utils.getRandomInt(0, 1)],
+) {
   const start = 1;
   const end = 8;
   const lineSpeed = Utils.getRandomInt(25, 100);
@@ -26,8 +29,11 @@ Seq.colLine = function colLine(pattern, col = Utils.getRandomInt(1, 13),
   }
 };
 
-Seq.rowLine = function rowLine(pattern, row = Utils.getRandomInt(1, 8),
-  direction = ['left', 'right'][Utils.getRandomInt(0, 1)]) {
+Seq.rowLine = function rowLine(
+  pattern,
+  row = Utils.getRandomInt(1, 8),
+  direction = ['left', 'right'][Utils.getRandomInt(0, 1)],
+) {
   const start = 1;
   const end = 13;
   const lineSpeed = Utils.getRandomInt(25, 100);

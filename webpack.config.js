@@ -1,64 +1,52 @@
-var path = require('path');
-var HtmlWebpackPlugin = require('html-webpack-plugin');
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const ESLintPlugin = require('eslint-webpack-plugin');
 
-module.exports = {
+module.exports = (env, argv) => ({
   entry: './src/js/index.js',
   output: {
-    filename: 'bundle.js',
-    path: path.resolve(__dirname, 'dist/js'),
-    publicPath: '/dist/'
+    filename: 'js/bundle.js',
+    path: path.resolve(__dirname, 'dist'),
+    clean: true,
   },
   resolve: {
     modules: [
-      path.resolve(__dirname, "src"),
-      path.resolve('node_modules')
-    ]
+      path.resolve(__dirname, 'src'),
+      'node_modules',
+    ],
   },
   devServer: {
-    contentBase: path.join(__dirname, "dist"),
+    static: path.join(__dirname, 'dist'),
     compress: true,
-    port: 9876
+    port: 9876,
   },
-  plugins: [new HtmlWebpackPlugin({
+  plugins: [
+    new HtmlWebpackPlugin({
       title: 'Grid glass backdrop',
-      filename: '../index.html'
-    })],
+    }),
+    new ESLintPlugin({
+      context: path.resolve(__dirname, 'src'),
+      fix: true,
+    }),
+  ],
   module: {
     rules: [
-    {
-      test: /\.jsx?$/, // both .js and .jsx
-      loader: 'eslint-loader',
-      include: path.resolve(__dirname, 'src'),
-      enforce: 'pre',
-      options: {
-        fix: true,
+      {
+        test: /\.css$/,
+        use: ['style-loader', 'css-loader'],
       },
-    },
-    {
-      test: /\.css$/,
-      use: [
-      'style-loader',
-      'css-loader'
-      ]
-    },
-    {
-      test: /\.(png|jpg|gif)$/,
-      use: [
-        'file-loader'
-      ]
-    },
-    {
-      test: /\.(woff|woff2|eot|ttf|otf)$/,
-      use: [
-        'file-loader'
-      ]
-    },
-    {
-      test: /\.svg$/,
-      loader: 'svg-inline-loader?classPrefix'
-    }
-
-    ]
+      {
+        test: /\.(png|jpg|gif|woff|woff2|eot|ttf|otf)$/,
+        type: 'asset/resource',
+      },
+      {
+        // Inline the SVG markup as a string so index.js can inject it.
+        test: /\.svg$/,
+        type: 'asset/source',
+      },
+    ],
   },
-  devtool: 'cheap-eval-source-map'
-};
+  devtool: argv.mode === 'production' ? false : 'eval-cheap-source-map',
+  // Runs locally behind the glass, so bundle size warnings aren't useful.
+  performance: { hints: false },
+});

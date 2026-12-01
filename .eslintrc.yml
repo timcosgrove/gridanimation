@@ -1,6 +1,8 @@
 extends: airbnb-base
 settings:
-  import/resolver: webpack
+  import/resolver:
+    webpack: {}
+    node: {}
 env:
   browser: true
   node: true
