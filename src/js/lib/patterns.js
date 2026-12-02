@@ -17,8 +17,8 @@ Patterns.basic = function basic() {
   const hue = Math.floor(Math.random() * 40 - 20 + 180);
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath
-    .finish()
+  shape
+    .resetPane()
     .opacity(1)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS)
@@ -39,8 +39,8 @@ Patterns.basicRed = function basicRed() {
   const hue = Math.floor(Math.random() * 40 - 20 + 0);
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath
-    .finish()
+  shape
+    .resetPane()
     .opacity(1)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS)
@@ -63,14 +63,15 @@ Patterns.throb = function throb() {
   const hue2 = Math.floor(Math.random() * 40 - 20 + Math.floor(Math.random() * 360));
   const saturation2 = Math.floor(Math.random() * 90) + 10;
   const lightness2 = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath
-    .finish()
+  shape
+    .resetPane()
     .opacity(1)
     .animate(transitionMS)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS2)
     .fill(Utils.hslValsToHex(hue2, saturation2, lightness2))
-    .loop(null, true);
+    // Swing back and forth between the two colours forever.
+    .loop(Infinity, true);
 };
 
 Patterns.redFade = (function redFade() {
