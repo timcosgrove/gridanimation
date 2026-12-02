@@ -10,7 +10,7 @@ An example video:
 
 # Installing & running
 
-Requires Node 24 (see `.nvmrc`; run `nvm use`) and [yarn](https://yarnpkg.com/) 1.x. If yarn isn't installed, `corepack enable` provides it.
+Requires Node 24 (see `.nvmrc`; run `nvm use`) and [Yarn](https://yarnpkg.com/) 4. Run `corepack enable` once and Corepack will provide the exact Yarn version pinned in `package.json`.
 
 - `yarn install` the first time.
 - Build with `yarn run build`. You should do this at least once.
