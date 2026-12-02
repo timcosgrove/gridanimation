@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "svg.js": "^2.7.1",
+    "@svgdotjs/svg.js": "^3.2.8",
     "tinycolor2": "^1.6.0"
   },
   "devDependencies": {

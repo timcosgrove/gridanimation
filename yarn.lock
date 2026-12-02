@@ -644,6 +644,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@svgdotjs/svg.js@npm:^3.2.8":
+  version: 3.2.8
+  resolution: "@svgdotjs/svg.js@npm:3.2.8"
+  checksum: 10c0/4d54a951ca57ad74fe4567f065b213146fdb8eb632504555cbd97024c9d09c25afae15b65493b0b3c279bdb9c692dec5f5b714c19cfb2a8d0eb5a4da7079b8c0
+  languageName: node
+  linkType: hard
+
 "@types/body-parser@npm:*":
   version: 2.2.0
   resolution: "@types/body-parser@npm:2.2.0"
@@ -2082,6 +2089,7 @@ __metadata:
   resolution: "gridanimation@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
+    "@svgdotjs/svg.js": "npm:^3.2.8"
     css-loader: "npm:^7.1.5"
     eslint: "npm:^10.16.0"
     eslint-config-prettier: "npm:^10.1.9"
@@ -2091,7 +2099,6 @@ __metadata:
     html-webpack-plugin: "npm:^5.6.8"
     prettier: "npm:3.10.1"
     style-loader: "npm:^4.0.0"
-    svg.js: "npm:^2.7.1"
     tinycolor2: "npm:^1.6.0"
     webpack: "npm:^5.113.0"
     webpack-cli: "npm:^7.3.1"
@@ -3428,13 +3435,6 @@ __metadata:
   dependencies:
     has-flag: "npm:^4.0.0"
   checksum: 10c0/ea1d3c275dd604c974670f63943ed9bd83623edc102430c05adb8efc56ba492746b6e95386e7831b872ec3807fd89dd8eb43f735195f37b5ec343e4234cc7e89
-  languageName: node
-  linkType: hard
-
-"svg.js@npm:^2.7.1":
-  version: 2.7.1
-  resolution: "svg.js@npm:2.7.1"
-  checksum: 10c0/b50eecb4effdf9ad6be4ddbfd0fcf4e44bd1f6318b2dbbffe3fe639cbe556c9ac8253345f6c6e3734ba84b35472b975e359fb689c9795efb11be6cbba9d7bcfd
   languageName: node
   linkType: hard
 

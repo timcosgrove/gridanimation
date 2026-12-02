@@ -1,9 +1,9 @@
-import SVG from 'svg.js';
+import { SVG, Timeline, regex } from '@svgdotjs/svg.js';
 
 // Super basic class.
 function Shape(shapeId, activePattern) {
   this.shapeId = shapeId;
-  this.shapePath = SVG.get(this.shapeId);
+  this.shapePath = SVG(document.getElementById(shapeId));
   this.activePattern = activePattern;
 }
 
@@ -11,6 +11,15 @@ Shape.prototype.activate = function activate() {
   if (typeof this.activePattern === 'function') {
     this.activePattern.call(this);
   }
+};
+
+// Stop every animation running on the pane itself and return it, ready for a
+// fresh animation. Stopping alone isn't enough: the next animate() call would
+// resume the old timeline, including throb's endless loop, so swap in a new one.
+Shape.prototype.resetPane = function resetPane() {
+  this.shapePath.timeline().stop();
+  this.shapePath.timeline(new Timeline());
+  return this.shapePath;
 };
 
 // Pattern functions from setPattern() animate a temporary clone, but direct
@@ -21,7 +30,7 @@ Shape.prototype.activatePattern = function activatePattern(pattern) {
     window.clearTimeout(this.timeout);
     this.timeout = null;
   }
-  this.shapePath.finish().opacity(0);
+  this.resetPane().opacity(0);
   if (this.staticClone) {
     this.staticClone.remove();
     this.staticClone = null;
@@ -34,11 +43,15 @@ Shape.prototype.activatePattern = function activatePattern(pattern) {
 // and never removes it. Build one pattern per image URL and reuse it.
 const imagePatterns = {};
 function resolveArg(element, methodName, arg) {
-  if (methodName === 'fill' && typeof arg === 'string' && SVG.regex.isImage.test(arg)) {
+  if (methodName === 'fill' && typeof arg === 'string' && regex.isImage.test(arg)) {
     if (!imagePatterns[arg]) {
-      imagePatterns[arg] = element.doc().pattern(0, 0, function addImage() {
-        this.image(arg, 0, 0);
-      });
+      // The image sizes itself, and this pattern, once it has loaded.
+      imagePatterns[arg] = element
+        .root()
+        .defs()
+        .pattern(0, 0, (pattern) => {
+          pattern.image(arg);
+        });
     }
     return imagePatterns[arg];
   }
@@ -68,20 +81,23 @@ function resolveArg(element, methodName, arg) {
 //
 Shape.prototype.setPattern = function setPattern(options) {
   return function thisPattern() {
-    const shapePath = this.shapePath.clone();
-    let lastFX = null;
+    // svg.js 3's clone() doesn't add the copy to the page, so place it right
+    // after the pane, as svg.js 2 did.
+    const shapePath = this.shapePath.clone().insertAfter(this.shapePath);
+    let lastRunner = null;
     // Normalize shape
-    shapePath
-      .finish()
-      .opacity(0)
-      .fill('#000000')
-      .scale(1.0, 1.0)
-      .stroke({ color: '#000000', width: 2 });
+    shapePath.opacity(0).fill('#000000').stroke({ color: '#000000', width: 2 });
     options.forEach((step) => {
       let target = shapePath;
       if (step.animate) {
-        target = shapePath.animate(step.animate);
-        lastFX = target;
+        // Each animate() is queued after the previous one. Easing is set
+        // separately in svg.js 3.
+        const { ease, ...timing } = step.animate;
+        target = shapePath.animate(timing);
+        if (ease) {
+          target.ease(ease);
+        }
+        lastRunner = target;
       }
       step.methods.forEach(([methodName, methodArgs]) => {
         if (typeof target[methodName] !== 'function') {
@@ -90,11 +106,9 @@ Shape.prototype.setPattern = function setPattern(options) {
         target[methodName](...methodArgs.map((arg) => resolveArg(shapePath, methodName, arg)));
       });
     });
-    if (lastFX) {
-      // Remove the clone once every queued animation has finished.
-      lastFX.afterAll(function removeClone() {
-        this.remove();
-      });
+    if (lastRunner) {
+      // Remove the clone once the last queued animation has finished.
+      lastRunner.after(() => shapePath.remove());
     } else {
       // Nothing animates, so keep the clone until the pane gets a new pattern.
       this.staticClone = shapePath;
