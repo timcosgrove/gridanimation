@@ -19,4 +19,11 @@ Requires Node 24 (see `.nvmrc`; run `nvm use`) and [Yarn](https://yarnpkg.com/) 
 - Reformat everything with `yarn run format`.
 - Check formatting without changing files with `yarn run format:check`.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, the formatting check and the build on every pull request and on pushes to `master`.
+# Testing
+
+- `yarn test` runs the unit tests in `tests/unit/` with [Vitest](https://vitest.dev/). These cover logic that doesn't need a browser, such as the wave sequences and helpers. `yarn test:watch` reruns them on every change.
+- `yarn test:e2e` runs the browser tests in `tests/e2e/` with [Playwright](https://playwright.dev/). Run `yarn playwright install chromium` once first to download the browser. Playwright starts the dev server itself, or uses one already running on port 9876.
+
+The browser tests load the page as `/?test`. With `?test` in the URL, the page leaves the animation idle and exposes its modules as `window.grid` (`Shapes`, `Patterns`, `Seq`, `Utils`), so a test can start exactly the pattern it checks. Tests also control the page's clock (`page.clock`), so animation timing is exact instead of waiting in real time.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, the formatting check, the unit tests, the build and the browser tests on every pull request and on pushes to `master`. If the browser tests fail, the Playwright report and traces are saved with the run.

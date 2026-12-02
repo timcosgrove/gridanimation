@@ -1,2 +1,4 @@
 dist/
 yarn.lock
+test-results/
+playwright-report/
