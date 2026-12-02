@@ -1,0 +1,33 @@
+# Monthly, grouped update PRs. CI (lint, tests, build) runs on each one.
+version: 2
+updates:
+  - package-ecosystem: npm # also covers Yarn 4 (yarn.lock)
+    directory: /
+    schedule:
+      interval: monthly
+    # Skip versions published in the last few days, like Yarn's own age gate.
+    cooldown:
+      default-days: 3
+    groups:
+      # Minor and patch updates arrive as one PR per group; each major
+      # update gets its own PR, since it may need code changes.
+      dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

@@ -27,3 +27,5 @@ Requires Node 24 (see `.nvmrc`; run `nvm use`) and [Yarn](https://yarnpkg.com/) 
 The browser tests load the page as `/?test`. With `?test` in the URL, the page leaves the animation idle and exposes its modules as `window.grid` (`Shapes`, `Patterns`, `Seq`, `Utils`), so a test can start exactly the pattern it checks. Tests also control the page's clock (`page.clock`), so animation timing is exact instead of waiting in real time.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, the formatting check, the unit tests, the build and the browser tests on every pull request and on pushes to `master`. If the browser tests fail, the Playwright report and traces are saved with the run.
+
+Dependabot (`.github/dependabot.yml`) opens update PRs monthly. Minor and patch updates are grouped into one PR for dependencies and one for dev dependencies, and each major update gets its own PR. GitHub Actions updates are also grouped. `master` only accepts pull requests whose CI run has passed.
