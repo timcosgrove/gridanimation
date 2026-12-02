@@ -13,11 +13,11 @@ An example video:
 Requires Node 24 (see `.nvmrc`; run `nvm use`) and [Yarn](https://yarnpkg.com/) 4. Run `corepack enable` once and Corepack will provide the exact Yarn version pinned in `package.json`.
 
 - `yarn install` the first time.
-- Build with `yarn run build`. You should do this at least once.
-- Run server with `yarn run start` then load [http://localhost:9876/](http://localhost:9876/).
-- Check code with `yarn run lint` (ESLint's recommended rules plus Prettier formatting; the build also runs it).
-- Reformat everything with `yarn run format`.
-- Check formatting without changing files with `yarn run format:check`.
+- Run the dev server with `yarn start`, then load [http://localhost:9876/](http://localhost:9876/). It rebuilds and reloads the page whenever a file changes.
+- Build for production with `yarn build`. The output goes to `dist/`.
+- Check code with `yarn lint` (ESLint's recommended rules plus Prettier formatting; the build also runs it).
+- Reformat everything with `yarn format`.
+- Check formatting without changing files with `yarn format:check`.
 
 # Testing
 
@@ -29,3 +29,7 @@ The browser tests load the page as `/?test`. With `?test` in the URL, the page l
 GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, the formatting check, the unit tests, the build and the browser tests on every pull request and on pushes to `master`. If the browser tests fail, the Playwright report and traces are saved with the run.
 
 Dependabot (`.github/dependabot.yml`) opens update PRs monthly. Minor and patch updates are grouped into one PR for dependencies and one for dev dependencies, and each major update gets its own PR. GitHub Actions updates are also grouped. `master` only accepts pull requests whose CI run has passed.
+
+# License
+
+[MIT](LICENSE)

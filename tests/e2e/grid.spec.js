@@ -60,6 +60,44 @@ test.describe('driven by the test hook (?test)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('every pattern runs without errors and leaves no copies behind', async ({ page }) => {
+    const errors = trackErrors(page);
+    const { stepLists, direct } = await page.evaluate(() => {
+      const { Patterns } = window.grid;
+      const names = Object.keys(Patterns);
+      return {
+        stepLists: names.filter((name) => Array.isArray(Patterns[name])),
+        direct: names.filter((name) => typeof Patterns[name] === 'function'),
+      };
+    });
+    expect(stepLists).toHaveLength(6);
+    expect(direct).toEqual(['basic', 'basicRed', 'throb']);
+
+    // One step-list pattern per column, plus a direct pattern on row 8.
+    await page.evaluate(
+      ({ stepLists, direct }) => {
+        const { Shapes, Patterns } = window.grid;
+        stepLists.forEach((name, i) => {
+          const shape = Shapes[`shape${i + 1}_1`];
+          shape.activatePattern(shape.setPattern(Patterns[name]));
+        });
+        direct.forEach((name, i) => {
+          Shapes[`shape${i + 1}_8`].activatePattern(Patterns[name]);
+        });
+      },
+      { stepLists, direct },
+    );
+    await page.clock.runFor(200);
+    expect(await countPaths(page)).toBe(PANES + stepLists.length);
+    for (let i = 1; i <= direct.length; i += 1) {
+      expect(await page.locator(`#shape${i}_8`).getAttribute('opacity')).toBe('1');
+    }
+
+    await page.clock.runFor(2000);
+    expect(await countPaths(page)).toBe(PANES);
+    expect(errors).toEqual([]);
+  });
+
   test('image fills reuse one <pattern> per image', async ({ page }) => {
     await page.evaluate(() => {
       const { Seq, Patterns } = window.grid;

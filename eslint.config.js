@@ -8,15 +8,12 @@ module.exports = [
   },
   js.configs.recommended,
   {
-    // Browser code, bundled by webpack (which provides require()).
+    // Browser code, bundled by webpack.
     files: ['src/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: {
-        ...globals.browser,
-        ...globals.commonjs,
-      },
+      globals: globals.browser,
     },
   },
   {
