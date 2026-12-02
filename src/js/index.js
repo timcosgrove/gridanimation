@@ -3,9 +3,8 @@ import Patterns from 'js/lib/patterns';
 import Utils from 'js/lib/utils';
 import Seq from 'js/lib/seq';
 
+import gridSVG from 'images/grid.svg';
 import 'css/style.css';
-
-const gridSVG = require('images/grid.svg');
 
 // This just poops the SVG onto the page.
 function component() {

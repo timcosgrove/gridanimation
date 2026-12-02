@@ -81,6 +81,30 @@ describe('Seq.wave', () => {
   });
 });
 
+describe('Seq.waves', () => {
+  const MAIN_WAVES = ['xWave', 'yWave', 'sideWaveLong', 'sideWaveShort'];
+  const panesIn = (waveChoice) => new Set(Seq.waves[waveChoice].flat());
+
+  it('has exactly the waves the tests know about', () => {
+    expect(Object.keys(Seq.waves).sort()).toEqual([...WAVES].sort());
+  });
+
+  it('sweeps the four main waves across the same panes', () => {
+    const first = panesIn(MAIN_WAVES[0]);
+    expect(first.size).toBe(65);
+    MAIN_WAVES.slice(1).forEach((waveChoice) => {
+      expect(panesIn(waveChoice)).toEqual(first);
+    });
+  });
+
+  it('covers the rest of the window with troughLong', () => {
+    const main = panesIn('xWave');
+    const trough = panesIn('troughLong');
+    expect(trough.size).toBe(ALL_PANES.size - main.size);
+    expect(new Set([...main, ...trough])).toEqual(ALL_PANES);
+  });
+});
+
 describe('Seq.all', () => {
   it('lights every pane at once', () => {
     Seq.all([]);
