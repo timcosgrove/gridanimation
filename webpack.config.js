@@ -10,10 +10,7 @@ module.exports = (env, argv) => ({
     clean: true,
   },
   resolve: {
-    modules: [
-      path.resolve(__dirname, 'src'),
-      'node_modules',
-    ],
+    modules: [path.resolve(__dirname, 'src'), 'node_modules'],
   },
   devServer: {
     static: path.join(__dirname, 'dist'),

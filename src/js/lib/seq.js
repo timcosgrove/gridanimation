@@ -77,6 +77,8 @@ Seq.wave = function wave(
 ) {
   let shape;
   // define the arrangement of shapes
+  // Hand-laid-out map of the window: keep one wave step per line.
+  // prettier-ignore
   const xWave = [
     ['shape1_7', 'shape1_8'],
     ['shape2_6', 'shape2_7', 'shape2_8'],
@@ -92,6 +94,8 @@ Seq.wave = function wave(
     ['shape12_1', 'shape12_2', 'shape12_3', 'shape12_4'],
     ['shape13_1', 'shape13_2', 'shape13_3'],
   ];
+  // Hand-laid-out map of the window: keep one wave step per line.
+  // prettier-ignore
   const yWave = [
     ['shape8_1', 'shape9_1', 'shape10_1', 'shape11_1', 'shape12_1', 'shape13_1'],
     ['shape7_2', 'shape8_2', 'shape9_2', 'shape10_2', 'shape11_2', 'shape12_2', 'shape13_2'],
@@ -102,6 +106,8 @@ Seq.wave = function wave(
     ['shape1_7', 'shape2_7', 'shape3_7', 'shape4_7', 'shape5_7', 'shape6_7', 'shape7_7', 'shape8_7', 'shape9_7'],
     ['shape1_8', 'shape2_8', 'shape3_8', 'shape4_8', 'shape5_8', 'shape6_8', 'shape7_8', 'shape8_8'],
   ];
+  // Hand-laid-out map of the window: keep one wave step per line.
+  // prettier-ignore
   const sideWaveLong = [
     ['shape8_8', 'shape9_7', 'shape10_6', 'shape11_5', 'shape12_4', 'shape13_3'],
     ['shape7_8', 'shape8_7', 'shape9_6', 'shape10_5', 'shape11_4', 'shape12_3', 'shape13_2'],
@@ -113,6 +119,8 @@ Seq.wave = function wave(
     ['shape1_8', 'shape2_7', 'shape3_6', 'shape4_5', 'shape5_4', 'shape6_3', 'shape7_2', 'shape8_1'],
     ['shape1_7', 'shape2_6', 'shape3_5', 'shape4_4'],
   ];
+  // Hand-laid-out map of the window: keep one wave step per line.
+  // prettier-ignore
   const sideWaveShort = [
     ['shape1_8'],
     ['shape1_7', 'shape2_8'],
@@ -135,6 +143,8 @@ Seq.wave = function wave(
     ['shape12_1', 'shape13_2'],
     ['shape13_1'],
   ];
+  // Hand-laid-out map of the window: keep one wave step per line.
+  // prettier-ignore
   const troughLong = [
     ['shape5_3', 'shape6_2', 'shape7_1'],
     ['shape1_6', 'shape2_5', 'shape3_4', 'shape4_3', 'shape5_2', 'shape6_1', 'shape9_8', 'shape10_7', 'shape11_6', 'shape12_5', 'shape13_4'],
@@ -168,10 +178,10 @@ Seq.wave = function wave(
       Shapes[shape].activatePattern(Shapes[shape].setPattern(pattern));
     }
     if (backward) {
-      if ((segment) > 0) {
+      if (segment > 0) {
         window.setTimeout(lightSegment, propagationSpeed, segment - 1);
       }
-    } else if ((segment + 1) < whichWave.length) {
+    } else if (segment + 1 < whichWave.length) {
       window.setTimeout(lightSegment, propagationSpeed, segment + 1);
     }
   };

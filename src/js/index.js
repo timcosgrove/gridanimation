@@ -16,8 +16,12 @@ function component() {
 document.body.appendChild(component());
 
 Shapes.initialize();
-Seq.loop(() => { Seq.wave(Patterns.blueFade, undefined, Utils.getRandomInt(0, 1)); });
-Seq.loop(() => { Seq.wave(Patterns.redFade, undefined, Utils.getRandomInt(0, 1)); });
+Seq.loop(() => {
+  Seq.wave(Patterns.blueFade, undefined, Utils.getRandomInt(0, 1));
+});
+Seq.loop(() => {
+  Seq.wave(Patterns.redFade, undefined, Utils.getRandomInt(0, 1));
+});
 Seq.loop(() => {
   Seq.wave(Patterns.blueGreyFade, undefined, Utils.getRandomInt(0, 1), 'troughLong');
 });
