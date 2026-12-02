@@ -16,8 +16,13 @@ function component() {
 document.body.appendChild(component());
 
 Shapes.initialize();
-Seq.loop(() => { Seq.wave(Patterns.blueFade, null, Utils.getRandomInt(0, 1)); });
-Seq.loop(() => { Seq.wave(Patterns.redFade, null, Utils.getRandomInt(0, 1)); });
-Seq.loop(() => { Seq.wave(Patterns.blueGreyFade, null, Utils.getRandomInt(0, 1), 'troughLong'); });
-// Seq.loop(function() {Seq.all(Patterns.blueFade)});
-// Seq.loop(function() {Seq.rowLine(Patterns.pinktileFade)});
+Seq.loop(() => { Seq.wave(Patterns.blueFade, undefined, Utils.getRandomInt(0, 1)); });
+Seq.loop(() => { Seq.wave(Patterns.redFade, undefined, Utils.getRandomInt(0, 1)); });
+Seq.loop(() => {
+  Seq.wave(Patterns.blueGreyFade, undefined, Utils.getRandomInt(0, 1), 'troughLong');
+});
+// Seq.loop(() => { Seq.all(Patterns.blueFade); });
+// Seq.loop(() => { Seq.rowLine(Patterns.pinktileFade); });
+// Direct patterns (basic, basicRed, throb) are functions, not step lists, so
+// pass them straight to a shape rather than through Seq/setPattern:
+// Shapes.shape7_4.activatePattern(Patterns.throb);

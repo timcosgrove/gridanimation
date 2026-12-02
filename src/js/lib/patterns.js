@@ -17,9 +17,13 @@ Patterns.basic = function basic() {
   const hue = Math.floor(((Math.random() * 40) - 20) + (180));
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shape_path.finish().fill(Utils.hslValsToHex(hue, saturation, lightness)).animate(transitionMS).fill('#000000');
+  shape.shapePath.finish()
+    .opacity(1)
+    .fill(Utils.hslValsToHex(hue, saturation, lightness))
+    .animate(transitionMS)
+    .fill('#000000');
   shape.timeout = setTimeout(() => {
-    shape.active_pattern.call(shape);
+    shape.activePattern.call(shape);
   }, cycleMS);
 };
 
@@ -34,9 +38,13 @@ Patterns.basicRed = function basicRed() {
   const hue = Math.floor(((Math.random() * 40) - 20) + (0));
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shape_path.finish().fill(Utils.hslValsToHex(hue, saturation, lightness)).animate(transitionMS).fill('#000000');
+  shape.shapePath.finish()
+    .opacity(1)
+    .fill(Utils.hslValsToHex(hue, saturation, lightness))
+    .animate(transitionMS)
+    .fill('#000000');
   shape.timeout = setTimeout(() => {
-    shape.active_pattern.call(shape);
+    shape.activePattern.call(shape);
   }, cycleMS);
 };
 
@@ -53,7 +61,8 @@ Patterns.throb = function throb() {
   const hue2 = Math.floor(((Math.random() * 40) - 20) + (Math.floor(Math.random() * 360)));
   const saturation2 = Math.floor(Math.random() * 90) + 10;
   const lightness2 = Math.floor(Math.random() * 90) + 10;
-  shape.shape_path.finish()
+  shape.shapePath.finish()
+    .opacity(1)
     .animate(transitionMS)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS2)
@@ -196,7 +205,7 @@ Patterns.pinktileFade = (function pinktileFade() {
   const pattern = [
     {
       methods: [
-        ['opacity', [0.5]],
+        ['opacity', [1]],
         ['fill', [pinktile]],
       ],
     },
