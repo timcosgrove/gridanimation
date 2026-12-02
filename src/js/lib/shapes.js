@@ -1,7 +1,6 @@
 import Shape from 'js/lib/shape';
 
 const Shapes = {};
-window.Shapes = {};
 
 Shapes.initialize = function initialize() {
   const paths = document.getElementsByTagName('path');

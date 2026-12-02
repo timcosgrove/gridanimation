@@ -5,4 +5,9 @@ settings:
     node: {}
 env:
   browser: true
-  node: true
+  # webpack provides require() for the src/ code.
+  commonjs: true
+overrides:
+  - files: ['webpack.config.js']
+    env:
+      node: true

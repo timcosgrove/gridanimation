@@ -1,8 +1,7 @@
 {
-  "name": "midithing",
+  "name": "gridanimation",
   "version": "1.0.0",
-  "description": "Midi Thing",
-  "main": "index.js",
+  "description": "Animation backdrop for a stained-glass grid window",
   "license": "MIT",
   "engines": {
     "node": ">=24"
