@@ -8,3 +8,7 @@ dist
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Test output
+test-results/
+playwright-report/
