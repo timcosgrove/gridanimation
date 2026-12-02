@@ -17,8 +17,11 @@ updates:
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
+    # Conventional Commits headers: chore(deps): … and chore(deps-dev): …
     commit-message:
-      prefix: deps
+      prefix: chore
+      prefix-development: chore
+      include: scope
 
   - package-ecosystem: github-actions
     directory: /
@@ -29,5 +32,7 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+    # Conventional Commits header: ci(deps): …
     commit-message:
       prefix: ci
+      include: scope

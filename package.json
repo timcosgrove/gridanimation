@@ -11,6 +11,8 @@
     "tinycolor2": "^1.6.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "css-loader": "^7.1.5",
@@ -36,7 +38,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lint:commits": "commitlint --from origin/master --to HEAD --verbose"
   },
   "resolutions": {
     "node-gyp/tar": "^8.0.2"
