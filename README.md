@@ -17,3 +17,6 @@ Requires Node 24 (see `.nvmrc`; run `nvm use`) and [Yarn](https://yarnpkg.com/) 
 - Run server with `yarn run start` then load [http://localhost:9876/](http://localhost:9876/).
 - Check code with `yarn run lint` (ESLint's recommended rules plus Prettier formatting; the build also runs it).
 - Reformat everything with `yarn run format`.
+- Check formatting without changing files with `yarn run format:check`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, the formatting check and the build on every pull request and on pushes to `master`.

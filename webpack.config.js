@@ -23,7 +23,8 @@ module.exports = (env, argv) => ({
     }),
     new ESLintPlugin({
       context: path.resolve(__dirname, 'src'),
-      fix: true,
+      // Auto-fix locally; never rewrite files in CI, where problems must fail the build.
+      fix: !process.env.CI,
     }),
   ],
   module: {
