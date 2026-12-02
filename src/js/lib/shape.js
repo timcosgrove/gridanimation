@@ -71,7 +71,8 @@ Shape.prototype.setPattern = function setPattern(options) {
     const shapePath = this.shapePath.clone();
     let lastFX = null;
     // Normalize shape
-    shapePath.finish()
+    shapePath
+      .finish()
       .opacity(0)
       .fill('#000000')
       .scale(1.0, 1.0)

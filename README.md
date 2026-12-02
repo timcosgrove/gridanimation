@@ -1,4 +1,5 @@
 # Animation backdrop for glass
+
 I made this piece of stained glass:
 ![Grid window](readme-src/IMG_20170315_211141.jpg)
 
@@ -8,8 +9,11 @@ An example video:
 [Instagram video](https://www.instagram.com/p/BWbo6g5Dcv_/)
 
 # Installing & running
+
 Requires Node 24 (see `.nvmrc`; run `nvm use`) and [yarn](https://yarnpkg.com/) 1.x. If yarn isn't installed, `corepack enable` provides it.
 
-* `yarn install` the first time.
-* Build with `yarn run build`. You should do this at least once.
-* Run server with `yarn run start` then load [http://localhost:9876/](http://localhost:9876/).
+- `yarn install` the first time.
+- Build with `yarn run build`. You should do this at least once.
+- Run server with `yarn run start` then load [http://localhost:9876/](http://localhost:9876/).
+- Check code with `yarn run lint` (ESLint's recommended rules plus Prettier formatting; the build also runs it).
+- Reformat everything with `yarn run format`.

@@ -9,7 +9,7 @@ Utils.hslValsToHex = function hslValsToHex(hue = 0, saturation = 100, lightness 
 
 // Grabs a random int from a range.
 Utils.getRandomInt = function getRandomInt(min, max) {
-  return Math.floor(Math.random() * ((max - min) + 1)) + min;
+  return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
 export default Utils;

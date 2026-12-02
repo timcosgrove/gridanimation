@@ -14,10 +14,11 @@ Patterns.basic = function basic() {
   const cycleMS = transitionMS + Math.floor(Math.random() * 1000);
 
   // randomish HSLa values.
-  const hue = Math.floor(((Math.random() * 40) - 20) + (180));
+  const hue = Math.floor(Math.random() * 40 - 20 + 180);
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath.finish()
+  shape.shapePath
+    .finish()
     .opacity(1)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS)
@@ -35,10 +36,11 @@ Patterns.basicRed = function basicRed() {
   const cycleMS = transitionMS + Math.floor(Math.random() * 1000);
 
   // randomish HSLa values.
-  const hue = Math.floor(((Math.random() * 40) - 20) + (0));
+  const hue = Math.floor(Math.random() * 40 - 20 + 0);
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath.finish()
+  shape.shapePath
+    .finish()
     .opacity(1)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
     .animate(transitionMS)
@@ -55,13 +57,14 @@ Patterns.throb = function throb() {
   // time before repeating the next cycle.
   const transitionMS2 = Math.floor(Math.random() * 5000) + 1000;
   // randomish HSLa values.
-  const hue = Math.floor(((Math.random() * 40) - 20) + (Math.floor(Math.random() * 360)));
+  const hue = Math.floor(Math.random() * 40 - 20 + Math.floor(Math.random() * 360));
   const saturation = Math.floor(Math.random() * 90) + 10;
   const lightness = Math.floor(Math.random() * 90) + 10;
-  const hue2 = Math.floor(((Math.random() * 40) - 20) + (Math.floor(Math.random() * 360)));
+  const hue2 = Math.floor(Math.random() * 40 - 20 + Math.floor(Math.random() * 360));
   const saturation2 = Math.floor(Math.random() * 90) + 10;
   const lightness2 = Math.floor(Math.random() * 90) + 10;
-  shape.shapePath.finish()
+  shape.shapePath
+    .finish()
     .opacity(1)
     .animate(transitionMS)
     .fill(Utils.hslValsToHex(hue, saturation, lightness))
@@ -96,7 +99,7 @@ Patterns.redFade = (function redFade() {
     },
   ];
   return pattern;
-}());
+})();
 
 Patterns.blueFade = (function blueFade() {
   // Time to fade from color to black.
@@ -135,7 +138,7 @@ Patterns.blueFade = (function blueFade() {
     },
   ];
   return pattern;
-}());
+})();
 
 Patterns.blueGreyFade = (function blueGreyFade() {
   // Time to fade from color to black.
@@ -174,7 +177,7 @@ Patterns.blueGreyFade = (function blueGreyFade() {
     },
   ];
   return pattern;
-}());
+})();
 
 Patterns.kittyFade = (function kittyFade() {
   // Time to fade from color to black.
@@ -191,13 +194,11 @@ Patterns.kittyFade = (function kittyFade() {
         duration: transitionMS,
         ease: '<',
       },
-      methods: [
-        ['opacity', [0]],
-      ],
+      methods: [['opacity', [0]]],
     },
   ];
   return pattern;
-}());
+})();
 
 Patterns.pinktileFade = (function pinktileFade() {
   // Time to fade from color to black.
@@ -214,13 +215,11 @@ Patterns.pinktileFade = (function pinktileFade() {
         duration: transitionMS,
         ease: '<',
       },
-      methods: [
-        ['opacity', [0]],
-      ],
+      methods: [['opacity', [0]]],
     },
   ];
   return pattern;
-}());
+})();
 
 Patterns.pinktileInvertFade = (function pinktileInvertFade() {
   // Time to fade from color to black.
@@ -237,12 +236,10 @@ Patterns.pinktileInvertFade = (function pinktileInvertFade() {
         duration: transitionMS,
         ease: '<',
       },
-      methods: [
-        ['opacity', [0]],
-      ],
+      methods: [['opacity', [0]]],
     },
   ];
   return pattern;
-}());
+})();
 
 export default Patterns;
